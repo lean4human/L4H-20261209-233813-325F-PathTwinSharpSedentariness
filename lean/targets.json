@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233813-325F-PathTwinSharpSedentariness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each odd integer $n\\ge 5$, let $P_n$ be the simple unweighted path on vertices $1,2,\\ldots,n$. Form $P'_n$ by adjoining vertex $n+1$ and the edge $\\{2,n+1\\}$. Put $u=1$, and let $A=A(P'_n)$ be its ordinary adjacency matrix. The continuous-time quantum walk is $U(t)=e^{itA}$.\n\nIs $u$ sharply $(1/n)$-sedentary in $P'_n$ for every such $n$? Equivalently, does\n$$\\inf_{t>0}|U(t)_{u,u}|=\\frac{1}{n}$$\nhold for all odd $n\\ge 5$?",
+          "title": "Monterde’s conjecture on sharp sedentariness of a path with a twin end vertex",
+          "value": "The question asks whether the spectral lower bound for a twin end vertex of an odd path is the actual infimum of its return-amplitude modulus."
+        },
+        "zh": {
+          "statement": "对每个奇整数 $n\\ge 5$，令 $P_n$ 为顶点依次为 $1,2,\\ldots,n$ 的简单无权路径图。添加顶点 $n+1$ 及边 $\\{2,n+1\\}$，得到图 $P'_n$。取 $u=1$，令 $A=A(P'_n)$ 为其普通邻接矩阵，连续时间量子游走为 $U(t)=e^{itA}$。\n\n是否对每个这样的 $n$，顶点 $u$ 都是 $P'_n$ 中的锐 $(1/n)$-久居顶点？等价地，是否对所有奇数 $n\\ge 5$ 均有\n$$\\inf_{t>0}|U(t)_{u,u}|=\\frac{1}{n}$$\n成立？",
+          "title": "Monterde 关于添加孪生端点的路径图的锐久居性猜想",
+          "value": "该猜想考察添加孪生端点的奇数阶路径图中，由谱投影得到的返回振幅下界是否恰好是其模的下确界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hermie Monterde"
+        ],
+        "locator": "arXiv:2401.00362v1, §4, Example 18, printed and PDF p. 7, final sentence.",
+        "path": "README.md",
+        "prior_credit": "Monterde proves the lower bound 1/n and sharpness for n=5 in Example 18. TrureTuring contributors refute the complete conjecture at n=9 in PathTwinSharpSedentariness.result, using a uniform return-amplitude lower bound of 5/18.",
+        "revision": "2b77e184305a60d5c143cd0b053f99a759bf4939",
+        "sha256": "3987f54a44de628ca35919f56f60af4b90c6cca6931ed1f7d925c63445b93420"
+      },
+      "state": "preparing",
+      "target_digest": "917b7eeca655cc93c8fd58f5036235e1f243506c4616898da73f2cadc452fef4"
+    }
+  }
 }
