@@ -24,6 +24,30 @@
           "value": "该猜想考察添加孪生端点的奇数阶路径图中，由谱投影得到的返回振幅下界是否恰好是其模的下确界。"
         }
       },
+      "review": {
+        "boundary_cases": "The odd order five is included. Smaller orders and all even orders are outside the conjecture. Positive real time excludes time zero, and the sharpness definition allows an infimum approached by a sequence of times.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts that for every eligible path order the infimum of the modulus of the designated vertex return amplitude equals the reciprocal of that order.",
+          "correspondence": "Lean indexes vertices from zero, uses an adjacency matrix with complex entries, and takes the real greatest lower bound of the norms of the indicated diagonal entries at positive real times. The two minus signs in the Lean exponential give the paper’s positive imaginary generator.",
+          "definitions": "Section Two gives the adjacency matrix and matrix exponential. Section Three, Definition One, gives sharp sedentariness as equality of a positive time infimum to a positive constant at most one.",
+          "hypotheses": "The original path is simple and unweighted. The added end vertex has the same unique neighbor as the original end vertex. The original path order is odd and at least five.",
+          "reviewer": "site-review-ml0HyhXa27_YuLeQ1hL32Z4Ack741fP_j4C4ozoQo1w",
+          "scope": "The source is the complete conjecture in Example Eighteen. The general problem of bounds for strongly cospectral twins and the later question about prime orders have distinct scopes.",
+          "source_statement": "The final sentence of Example Eighteen on page seven of the first arXiv version asks about the designated end vertex for every odd original path order at least five."
+        },
+        "dependencies": "Sections Two and Three supply the adjacency walk and sharpness definitions. Mathlib supplies the matrix exponential and greatest lower bound. A later Trureturing theorem refutes the registered proposition.",
+        "domains": "The orders are natural numbers at least five, the matrix is indexed by the augmented finite vertex set, and the return amplitude is complex. Time and the infimum are real.",
+        "evidence": {
+          "audit_sha256": "d173f6ba63c82a2038916879736d41d5d4baf8520db8eb74003b1bd31c5665e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd36bdc4757250fad64761b5c866096c762802cd8c1686e53dc4573c7e8bbb13"
+        },
+        "nonvacuity": "Odd orders five and nine satisfy the hypotheses. The positive time domain contains time one, the norms are bounded below by zero, and the reciprocal of every eligible order is positive and at most one.",
+        "preparer": "site-publication-4ac3dd0af761daed808436dd389cf67a1b92f9e9",
+        "reviewer": "site-review-ml0HyhXa27_YuLeQ1hL32Z4Ack741fP_j4C4ozoQo1w",
+        "source_sha256": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1",
+        "target_digest": "917b7eeca655cc93c8fd58f5036235e1f243506c4616898da73f2cadc452fef4"
+      },
       "source": {
         "authors": [
           "Hermie Monterde"
@@ -34,7 +58,7 @@
         "revision": "4ac3dd0af761daed808436dd389cf67a1b92f9e9",
         "sha256": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "917b7eeca655cc93c8fd58f5036235e1f243506c4616898da73f2cadc452fef4"
     }
   }

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each odd integer $n\\ge 5$, let $P_n$ be the simple unweighted path on vertices $1,2,\\ldots,n$. Form $P'_n$ by adjoining vertex $n+1$ and the edge $\\{2,n+1\\}$.",
+      "id": "augmented-path",
+      "lean_fragment": "def MonterdePathTwin.pathTwin (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i j =>\n    if (i.val + 1 = j.val ∧ j.val < n) ∨ (j.val + 1 = i.val ∧ i.val < n) ∨\n        (i.val = 1 ∧ j.val = n) ∨ (i.val = n ∧ j.val = 1) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $u=1$, and let $A=A(P'_n)$ be its ordinary adjacency matrix. The continuous-time quantum walk is $U(t)=e^{itA}$.",
+      "id": "adjacency-walk",
+      "lean_fragment": "exact NormedSpace.exp ((-t) • ((-Complex.I) • A))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<C\\le 1$, a vertex $u$ is sharply $C$-sedentary if $\\inf_{t>0}|U(t)_{u,u}|=C$.",
+      "id": "sharp-sedentariness",
+      "lean_fragment": "0 < C ∧ C ≤ 1 ∧ sInf ((fun t : ℝ => ‖MonterdePathTwin.walk A t u u‖) '' Set.Ioi 0) = C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $u$ sharply $(1/n)$-sedentary in $P'_n$ for every such $n$? Equivalently, does\n$$\\inf_{t>0}|U(t)_{u,u}|=\\frac{1}{n}$$\nhold for all odd $n\\ge 5$?",
+      "id": "universal-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n → 5 ≤ n → MonterdePathTwin.sharplySedentary (MonterdePathTwin.pathTwin n) 0 (1 / n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ac3dd0af761daed808436dd389cf67a1b92f9e9",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition specifies the graph construction, the adjacency quantum walk, and equality of the positive time infimum with the reciprocal of the original path order. The later formal counterexample uses a path on nine vertices before augmentation and bounds the modulus below by five eighteenths throughout the walk.",
+      "credit": "Hermie Monterde proposed the conjecture in Example Eighteen, proved the reciprocal lower bound and established sharpness for the path on five vertices. Trureturing contributors formalized the subsequent counterexample to the full universal conjecture.",
+      "motivation": "The zero eigenspace of the ordinary adjacency matrix gives a reciprocal lower bound on the return-amplitude modulus at the twin endpoint. Monterde asks whether this is the exact infimum over positive real times for every odd original path order of at least five.",
+      "statement": "For each odd integer $n\\ge 5$, let $P_n$ be the simple unweighted path on vertices $1,2,\\ldots,n$. Form $P'_n$ by adjoining vertex $n+1$ and the edge $\\{2,n+1\\}$. Put $u=1$, and let $A=A(P'_n)$ be its ordinary adjacency matrix. The continuous-time quantum walk is $U(t)=e^{itA}$.\n\nIs $u$ sharply $(1/n)$-sedentary in $P'_n$ for every such $n$? Equivalently, does\n$$\\inf_{t>0}|U(t)_{u,u}|=\\frac{1}{n}$$\nhold for all odd $n\\ge 5$?",
+      "title": "Monterde’s conjecture on sharp sedentariness of a path with a twin end vertex"
+    },
+    "zh": {
+      "contribution": "登记命题明确了图的构造和邻接量子游走，断言正时间返回振幅模长的下确界等于原路径顶点数的倒数。后续形式化解答采用九个顶点的原路径，证明添加孪生端点后返回振幅的模长始终至少为十八分之五。",
+      "credit": "赫米·蒙特德在例十八提出该猜想，证明了倒数下界以及原路径有五个顶点时的锐性。Trureturing 贡献者随后给出了完整全称猜想的形式化反例。",
+      "motivation": "普通邻接矩阵的零特征空间给出孪生端点返回振幅模长的下界，即原路径阶数的倒数。蒙特德询问对所有至少为五的奇数原路径阶数，此下界是否等于正实时间上的下确界。",
+      "statement": "对每个奇整数 $n\\ge 5$，令 $P_n$ 为顶点依次为 $1,2,\\ldots,n$ 的简单无权路径图。添加顶点 $n+1$ 及边 $\\{2,n+1\\}$，得到图 $P'_n$。取 $u=1$，令 $A=A(P'_n)$ 为其普通邻接矩阵，连续时间量子游走为 $U(t)=e^{itA}$。\n\n是否对每个这样的 $n$，顶点 $u$ 都是 $P'_n$ 中的锐 $(1/n)$-久居顶点？等价地，是否对所有奇数 $n\\ge 5$ 均有\n$$\\inf_{t>0}|U(t)_{u,u}|=\\frac{1}{n}$$\n成立？",
+      "title": "Monterde 关于添加孪生端点的路径图的锐久居性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233813-325F-PathTwinSharpSedentariness",
+  "review_scope": {
+    "boundary_cases": "The odd order five is included. Smaller orders and all even orders are outside the conjecture. Positive real time excludes time zero, and the sharpness definition allows an infimum approached by a sequence of times.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts that for every eligible path order the infimum of the modulus of the designated vertex return amplitude equals the reciprocal of that order.",
+      "correspondence": "Lean indexes vertices from zero, uses an adjacency matrix with complex entries, and takes the real greatest lower bound of the norms of the indicated diagonal entries at positive real times. The two minus signs in the Lean exponential give the paper’s positive imaginary generator.",
+      "definitions": "Section Two gives the adjacency matrix and matrix exponential. Section Three, Definition One, gives sharp sedentariness as equality of a positive time infimum to a positive constant at most one.",
+      "hypotheses": "The original path is simple and unweighted. The added end vertex has the same unique neighbor as the original end vertex. The original path order is odd and at least five.",
+      "reviewer": "site-review-ml0HyhXa27_YuLeQ1hL32Z4Ack741fP_j4C4ozoQo1w",
+      "scope": "The source is the complete conjecture in Example Eighteen. The general problem of bounds for strongly cospectral twins and the later question about prime orders have distinct scopes.",
+      "source_statement": "The final sentence of Example Eighteen on page seven of the first arXiv version asks about the designated end vertex for every odd original path order at least five."
+    },
+    "dependencies": "Sections Two and Three supply the adjacency walk and sharpness definitions. Mathlib supplies the matrix exponential and greatest lower bound. A later Trureturing theorem refutes the registered proposition.",
+    "domains": "The orders are natural numbers at least five, the matrix is indexed by the augmented finite vertex set, and the return amplitude is complex. Time and the infimum are real.",
+    "nonvacuity": "Odd orders five and nine satisfy the hypotheses. The positive time domain contains time one, the norms are bounded below by zero, and the reciprocal of every eligible order is positive and at most one.",
+    "preparer": "site-publication-4ac3dd0af761daed808436dd389cf67a1b92f9e9",
+    "reviewer": "site-review-ml0HyhXa27_YuLeQ1hL32Z4Ack741fP_j4C4ozoQo1w",
+    "source_sha256": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1",
+    "target_digest": "917b7eeca655cc93c8fd58f5036235e1f243506c4616898da73f2cadc452fef4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hermie Monterde"
+    ],
+    "locator": "arXiv:2401.00362v1, §4, Example 18, printed and PDF p. 7, final sentence.",
+    "path": "README.md",
+    "prior_credit": "Monterde proves the lower bound given by the reciprocal of the original path order and establishes sharpness for order five in Example Eighteen. Trureturing contributors refute the full conjecture in PathTwinSharpSedentariness.result using an original path on nine vertices. The return-amplitude modulus is at least five eighteenths at every real time.",
+    "revision": "4ac3dd0af761daed808436dd389cf67a1b92f9e9",
+    "sha256": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1"
+  },
+  "source_digest": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1",
+  "sources": {
+    "README.md": {
+      "sha256": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/-- The ordinary adjacency matrix of the path on vertices 1 through n\nwith an added vertex n+1 adjacent only to vertex 2. Lean indices start at zero. -/\ndef MonterdePathTwin.pathTwin (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i j =>\n    if (i.val + 1 = j.val ∧ j.val < n) ∨ (j.val + 1 = i.val ∧ i.val < n) ∨\n        (i.val = 1 ∧ j.val = n) ∨ (i.val = n ∧ j.val = 1) then 1 else 0\n\n/-- The adjacency quantum walk exp(itA), written using the operator norm\nand the equivalent time-reversed generator -iA. -/\nnoncomputable def MonterdePathTwin.walk {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (t : ℝ) : Matrix ι ι ℂ := by\n  letI : NormedAddCommGroup (Matrix ι ι ℂ) := Matrix.instL2OpNormedAddCommGroup\n  letI : NormedSpace ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedSpace\n  letI : NormedRing (Matrix ι ι ℂ) := Matrix.instL2OpNormedRing\n  letI : NormedAlgebra ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedAlgebra\n  exact NormedSpace.exp ((-t) • ((-Complex.I) • A))\n\n/-- Sharp C-sedentariness means that the positive-time infimum is C. -/\ndef MonterdePathTwin.sharplySedentary {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (u : ι) (C : ℝ) : Prop :=\n  0 < C ∧ C ≤ 1 ∧ sInf ((fun t : ℝ => ‖MonterdePathTwin.walk A t u u‖) '' Set.Ioi 0) = C\n\n/-- Monterde, Example 18, arXiv:2401.00362v1, p. 7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n → 5 ≤ n → MonterdePathTwin.sharplySedentary (MonterdePathTwin.pathTwin n) 0 (1 / n)\n",
+    "state": "preparing",
+    "target_digest": "917b7eeca655cc93c8fd58f5036235e1f243506c4616898da73f2cadc452fef4"
+  },
+  "target_id": "proposition"
+}

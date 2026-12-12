@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the least allowed order of five the first vertex and new vertex are distinct and nonadjacent, both attached to the second vertex.",
+      "clause": "augmented-path",
+      "conclusion": "The path on the original vertices is joined to a new leaf with the same unique neighbor as the original first vertex.",
+      "definitions": "The two successor tests give the path edges in both orientations. The two remaining tests add the edge from source vertex two to the new vertex.",
+      "dependencies": "Section Two defines ordinary adjacency. Example Eighteen and the figure on the same page specify duplication of the end vertex neighborhood.",
+      "hypotheses": "The source path is simple and unweighted. Each adjacency entry is either zero or one, and the graph is undirected.",
+      "nonvacuity": "The source vertex labels from one through the augmented order correspond bijectively to the finite matrix indices starting at zero.",
+      "quantifiers": "The outer proposition supplies each odd order at least five. The matrix covers every ordered pair of augmented vertices.",
+      "scope_and_credit": "The graph construction is the one used by Hermie Monterde in Example Eighteen and appears before the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the walk is the identity by the exponential definition. The sharpness predicate samples the walk at positive times.",
+      "clause": "adjacency-walk",
+      "conclusion": "The two negative scalar signs in the Lean expression give the positive imaginary time multiple of the matrix appearing in Equation One.",
+      "definitions": "The ordinary adjacency matrix is promoted to complex entries, and the matrix exponential uses the operator norm for the Euclidean space.",
+      "dependencies": "The exponential and operator norm instances are supplied by Mathlib. The pinned propagator uses the same operator norm instances.",
+      "hypotheses": "In Example Eighteen the walk generator uses ordinary adjacency and the target chooses the matrix of the specified augmented path.",
+      "nonvacuity": "For every allowed order the finite complex matrix admits the operator norm and its matrix exponential at each real time.",
+      "quantifiers": "The walk is defined at every real time. The sharpness predicate later restricts the infimum to positive real times.",
+      "scope_and_credit": "This is the specialized adjacency walk of Example Eighteen using the convention in Monterde’s Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition excludes zero time and zero sharpness constant, permits constant one, and allows the infimum to be approached without attainment.",
+      "clause": "sharp-sedentariness",
+      "conclusion": "The equality fixes the actual infimum of the return amplitude modulus to the specified real constant.",
+      "definitions": "The complex norm gives the modulus of the diagonal entry. Taking the image of the positive real interval gives the exact set of sampled values.",
+      "dependencies": "Section Three, Definition One and Equation Three, supply the criterion. The Lean definitions use the positive open ray and real infimum.",
+      "hypotheses": "The first two conjuncts require a positive real sharpness constant bounded above by one as in Definition One.",
+      "nonvacuity": "Time one supplies an element of the image and zero bounds every modulus below, so the real infimum has its intended meaning.",
+      "quantifiers": "The greatest lower bound is taken over the values at all positive real times, at the same designated vertex in both indices.",
+      "scope_and_credit": "Monterde distinguishes sharpness from tightness on page three. Sharpness is the property conjectured in Example Eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order five is covered and was established in the source. Order three is discussed in the source and lies outside the conjecture.",
+      "clause": "universal-conjecture",
+      "conclusion": "The affirmative equality of the infimum to the reciprocal is asserted for every eligible order, as in the final sentence of Example Eighteen.",
+      "definitions": "Source vertex one is matrix index zero and the denominator is the number of vertices of the original path. The sharpness predicate gives real division.",
+      "dependencies": "The previous clauses supply the precise graph, walk and equality. The pinned follow-up theorem negates a proposition with the same definitions.",
+      "hypotheses": "Oddness and order at least five are the explicit source hypotheses. The named graph and adjacency walk supply the construction for each order.",
+      "nonvacuity": "There are eligible orders including five and nine. Each has a reciprocal in the required interval and a nonempty positive time domain.",
+      "quantifiers": "The target universally quantifies over natural orders, then requires oddness and the inclusive lower bound of five.",
+      "scope_and_credit": "Hermie Monterde proposed the full assertion. The Trureturing counterexample at order nine provides subsequent disproof of this same assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd36bdc4757250fad64761b5c866096c762802cd8c1686e53dc4573c7e8bbb13",
+  "repository": "lean4human/L4H-20261209-233813-325F-PathTwinSharpSedentariness",
+  "reviewer_operation": "site-review-ml0HyhXa27_YuLeQ1hL32Z4Ack741fP_j4C4ozoQo1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Example Eighteen specifies the augmented path, the ordinary adjacency model, the designated end vertex and the universal claim for odd orders starting at five. The definitions on pages two and three fix the matrix exponential and the exact positive time infimum. The four clauses below account for the graph, the walk, sharp sedentariness, and the complete universal assertion. The original lower bound and the established order five case record the status of the conjecture in the source. The source question concerns the actual infimum. The fixed Trureturing disproof instantiates the whole assertion at order nine and supplies a strict improvement over the proposed value.",
+  "source_digest": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1",
+  "target_id": "proposition"
+}
