@@ -30,9 +30,9 @@
         ],
         "locator": "arXiv:2401.00362v1, §4, Example 18, printed and PDF p. 7, final sentence.",
         "path": "README.md",
-        "prior_credit": "Monterde proves the lower bound 1/n and sharpness for n=5 in Example 18. TrureTuring contributors refute the complete conjecture at n=9 in PathTwinSharpSedentariness.result, using a uniform return-amplitude lower bound of 5/18.",
-        "revision": "2b77e184305a60d5c143cd0b053f99a759bf4939",
-        "sha256": "3987f54a44de628ca35919f56f60af4b90c6cca6931ed1f7d925c63445b93420"
+        "prior_credit": "Monterde proves the lower bound given by the reciprocal of the original path order and establishes sharpness for order five in Example Eighteen. Trureturing contributors refute the full conjecture in PathTwinSharpSedentariness.result using an original path on nine vertices. The return-amplitude modulus is at least five eighteenths at every real time.",
+        "revision": "4ac3dd0af761daed808436dd389cf67a1b92f9e9",
+        "sha256": "a76aa766e5689e8db4f89b15cd6b789a97b7eb31d140757f4caf9e65d0d45fa1"
       },
       "state": "preparing",
       "target_digest": "917b7eeca655cc93c8fd58f5036235e1f243506c4616898da73f2cadc452fef4"
